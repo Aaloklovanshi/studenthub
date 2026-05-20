@@ -54,25 +54,25 @@ return [
         'eventManager' => [
             'class' => 'common\components\EventManager',
             "sqsRagion" => "eu-west-2",
-            "sqsKey" => "AKIAWMITDJRKXNWDOBNJ",
-            "sqsSecret" => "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",
+            "sqsKey" => getenv('AWS_SQS_KEY'),
+            "sqsSecret" => getenv('AWS_SQS_SECRET'),
             "sqsQueue" => "438663597141/StudenthubDev"
-        ],
-        'mediaConvert' => [
+            ],
+            'mediaConvert' => [
             'class' => 'common\components\MediaConvert',
             'region' => 'eu-west-2', // based in London
             'endpoint' => 'https://ey3xqwxpb.mediaconvert.eu-west-2.amazonaws.com',
-            'key' => 'AKIAWMITDJRKWKGYOFLT',
-            'secret' => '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',
+            'key' => getenv('AWS_MEDIA_KEY'),
+            'secret' => getenv('AWS_MEDIA_SECRET'),
             'role' => 'arn:aws:iam::438663597141:role/MediaConvertPermissions',
             'jobQueue' =>  "arn:aws:mediaconvert:eu-west-2:438663597141:queues/Default"
-        ],
-        //for testing purpose
-        'resourceManager' => [
+            ],
+            //for testing purpose
+            'resourceManager' => [
             'class' => 'common\components\S3ResourceManager',
             'region' => 'eu-west-2', // Bucket based in London
-            'key' => 'AKIAWMITDJRKVN5ODY2X',
-            'secret' => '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',
+            'key' => getenv('AWS_S3_KEY'),
+            'secret' => getenv('AWS_S3_SECRET'),
             'bucket' => 'studenthub-public-anyone-can-upload-24hr-expiry'
             /**
              * You can access the Temporary bucket with:
